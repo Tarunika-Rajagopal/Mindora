@@ -1,0 +1,5 @@
+# Voice for a single reading journey
+
+Open Library → Reading & progress → Ask about this book. Voice input accepts a short clip or a visible, explicitly started microphone recording. The reader reviews the transcript, chooses a source and asks through the same Stage 9 controls. A follow-up retains the edition and selected source. Questions are independent within that context. Save voice note requires confirmation, labels the entry Voice transcript and stores the reviewed words. The printed range button appears only for explicit numeric intervals. A confirmation uses the same Stage 7 event route. The Stage 11 response field owns assessment binding.
+
+The three authenticated POST routes under /api/v1/reading/{book}/voice are listen, translate and speak. Each verifies ownership, edition and explicit disclosure permission. No permanent audio tables. Existing provider reservation logic records a distinct operation. Runtime spending defaults off. A live test allowance does not turn it on. The isolated Edge harness uses local recordings with --speech-replay only.

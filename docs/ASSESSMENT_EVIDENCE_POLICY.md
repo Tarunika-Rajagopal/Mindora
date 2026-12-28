@@ -1,0 +1,3 @@
+# Evidence scope
+
+Read eligible confirmed digital units at or before the saved position. Count distinct source units with suitable text. Without source text no automatic quiz is available. Do not convert physical claims into fictional text. Owner, book, edition and document stamp are required. Recompute source references on every preview and submit. Rewinding or withdrawing evidence hides out-of-scope attempts. Claims and navigation never insert answers. The attempt includes the exact source excerpt, location, block, genre, concept, method, response, rubric, validation state and server receipt time. A user can consult the book during a quiz. Scores do not establish unaided study conditions.

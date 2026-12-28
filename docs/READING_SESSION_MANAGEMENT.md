@@ -1,0 +1,7 @@
+# Session accounting
+
+Start uses a client UUID. The server serializes changes by owner, checks revisions and permits just one active session across books and tabs. A start enters active. Pause closes an interval. Resume opens another. End and cancel are terminal. History includes the original book, owner, mode, timestamps and a timeline of state changes in Unix seconds. The final transition is the end timestamp. Cancellation retains history and never reverses explicitly confirmed progress.
+
+A focused visible notebook sends a heartbeat every 30 seconds. Duplicate pulses extend the same interval. After 90 seconds without renewal the server derives interruption at the lease deadline. Refresh after network loss. A late pulse cannot resume the timer. Explicit resume or end uses the current revision. The unobserved tail can overestimate activity by up to 90 seconds after closing. An open focused tab can remain idle. No attention or comprehension inference.
+
+Intervals run from transition to next transition, capped by the lease. Sum nonnegative durations by state and floor once per state. Under the same owner lock, Stage 7 attaches the active matching-mode session to newly confirmed claims only. Active notebook entries can reference the current session. Withdrawals disappear from the effective claim list. Reported physical minutes are displayed separately. Timer seconds never enter the pace estimator or planner. Existing interval union and confirmed revision workflows remain authoritative.

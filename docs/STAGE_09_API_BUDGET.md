@@ -1,0 +1,7 @@
+# External provider control
+
+Official contract checked at https://docs.sarvam.ai/api-reference/chat/chat-completions-v1 and https://www.sarvam.ai/api-pricing with service status at https://status.sarvam.ai/. POST /v1/chat/completions uses the backend api-subscription-key, sarvam-105b (128K context), reasoning disabled and JSON schema. The advertised introductory input, cached input and output rates were INR 10, 0.25 and 25 per million tokens respectively. No inference about credit conversion, quotas, availability for this account or translation quality follows.
+
+The existing provider ledger and conservative shared ceiling are reused with operation reading_question. The TUTOR_ prefix isolates approval from INSIGHT_ settings. External requests require explicit consent, spending approval, disclosure and price verification, size and output caps, sufficient balance and a reservation. Unknown receipts retain a hold and are never blindly retried. No production credential or permission was enabled. The UI uses local inference.
+
+Actual Sarvam and other paid requests 0. Billed provider tokens 0, credits 0, cache hits 0, new real reservations 0. Test adapter requests use MockTransport and the isolated test ledger. Reported 1100 allocation, 650 development ceiling and protected 450 remain unchanged. Balance and entitlements unverified. Live answer quality and latency unavailable. Public package/model downloads and documentation reads were separate from inference.

@@ -1,0 +1,7 @@
+# Book notebook
+
+Open Library → Reading & progress. A private notebook is available on each saved book even before a file is attached. Choose printed or current digital context, enter personal text and a concept, then save a note, bookmark or mark. Search within this book by concept, body, quote, chapter or kind. Edit personal text or concept independently of the source, download a single JSON record, or confirm permanent deletion. Exported files become the user's responsibility.
+
+FastAPI under /api/v1/reading/{book}/study exposes GET for owner-scoped notebook and session history, POST /notes for create or revision-checked edit, POST /notes/{key}/delete/{revision} for deletion and POST /session for session transitions. The browser filters the returned book records locally. Python enforces the 500-note and 500-session limits per book, 4000 characters of personal text, 80 for concept and 1500 for quotation. Reopen or refresh after an uncertain save before submitting again.
+
+The suggestion rule case-folds and tokenizes, removes common English function words and canonicalizes a small dictionary of related terms. A nonempty equal concept set or at least three shared tokens with Jaccard similarity ≥0.65 flags a possible paraphrase. A flag never changes an existing entry. This is a narrow English heuristic, vulnerable to negation and missed synonyms. No language model or embedding is involved.

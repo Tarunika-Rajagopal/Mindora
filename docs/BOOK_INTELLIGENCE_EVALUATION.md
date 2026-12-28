@@ -1,0 +1,11 @@
+# Local evaluation | 2026-12-27
+
+Run python -m tests.evaluate_insights and python -m pytest -q tests/test_insights.py -s from the root. See [command evidence](STAGE_05_VALIDATION.md). The 22 hand-labeled synthetic metadata snapshots in [the evaluator](../tests/evaluate_insights.py) use fictitious provider identifiers. No live lookup. The examples overlap development and are not a held-out benchmark.
+
+Primary agreement including expected abstentions was 20/22 (90.9%). On 17 labeled examples it was 15/17. Across positive labels there were 18 true positives, 0 false positives and 2 omissions. Micro precision 100%, recall 90% and F1 94.7%. Label support was Fiction 3, History 3, Science fiction 3, Fantasy 2, Biography 2, Technical 2, Science 2, Non-fiction 1, Academic 1, Self-improvement 1 and Other 0. All outputs were in taxonomy. Seven abstentions (31.8%) included all five expected unknowns, including both conflicts. Space opera and Software engineering were missed. Tamil and mixed category examples only test aliases.
+
+Automated rubric on the same 22 outputs required preservation of the title, conditional benefit, study-specific memory practice, limitation, original line and valid catalog references for any asserted label. All 22 passed. The test checks structure and traceability, not general factual truth. No human ratings, readability study or independent model quality measurement.
+
+Separate tests use actual synthetic native PDF, EPUB, PNG OCR, owner correction, flagged OCR, conflicting labels, prompt injection and a temporary concept. The Edge run checked two saved books at desktop and mobile widths. test_provider used 15 synthetic HTTP attempts per successful suite, one valid and 14 rejected or failed with local guidance retained. No duplicate dispatch on a repeated attempt in all 15. Two concurrent reservations allowed only one. Cross-owner GET and POST both returned 404. A changed category, new attachment and subsequent removal each invalidated the saved snapshot.
+
+Median resolve and build over 22 cases was 0.0671 ms. One local authenticated ASGI request with PostgreSQL took 50.27 ms and a repeated cache hit 17.78 ms in the dedicated test run. Both check sources. Only the miss upserts. Single measurements are indicative, not throughput benchmarks. No live latency or model-quality result.

@@ -1,0 +1,59 @@
+The north pier|Fiction
+Mira visits Leela.|Who visits Leela?|Mira
+Leela keeps a compass in her pocket.|Where does Leela keep a compass?|pocket
+The ferry returns at midnight.|When does the ferry return?|midnight
+Mira follows Arun.|Who follows Arun?|Mira
+The harbour bell rings twice.|What rings twice?|bell
+Arun hides the letter under a lantern.|Where does Arun hide the letter?|lantern
+Leela trusts Mira.|Who trusts Mira?|Leela
+The lighthouse door opens at sunrise.|When does the lighthouse door open?|sunrise
+Mira leaves the compass aboard the ferry.|What does Mira leave aboard the ferry?|compass
+Arun meets Leela.|Who meets Leela?|Arun
+
+An orchard notebook|Science
+Pollination requires pollen.|What does pollination require?|pollen
+Bees carry pollen between flowers.|What do bees carry between flowers?|pollen
+Roots absorb minerals from soil.|What do roots absorb from soil?|minerals
+Leaves release moisture through pores.|What escapes through leaf pores?|moisture
+Seedlings need space for growth.|Why do seedlings need space?|growth
+Sunlight powers photosynthesis.|What powers photosynthesis?|sunlight
+Compost enriches the soil.|What enriches soil?|compost
+Mulch slows evaporation.|What slows evaporation?|mulch
+Seeds contain an embryo.|What do seeds contain?|embryo
+Water reaches leaves through xylem.|How does water reach leaves?|xylem
+
+Reliable queues|Technical
+Delivery requires acknowledgement.|What does delivery require?|acknowledgement
+Workers read tasks from a queue.|Where do workers read tasks?|queue
+A timeout ends the wait.|What ends the wait?|timeout
+Retries reuse the original identifier.|What do retries reuse?|identifier
+A duplicate carries the same identifier.|What identifies a duplicate?|identifier
+The consumer writes a receipt before replying.|When does the consumer write a receipt?|before
+The monitor records latency in milliseconds.|Which units measure latency?|milliseconds
+A crash interrupts processing.|What interrupts processing?|crash
+The scheduler starts workers at noon.|When does the scheduler start workers?|noon
+Recovery requires receipts.|What does recovery require?|receipts
+
+Small habits|Self-improvement
+Practice requires patience.|What does practice require?|patience
+Choose a notebook for daily reflections.|What should hold daily reflections?|notebook
+A reminder follows breakfast.|When does the reminder occur?|breakfast
+Write one question before reading.|What should you write before reading?|question
+Review your notes on Sunday.|When should you review notes?|Sunday
+Keep distractions outside the room.|Where should distractions stay?|outside
+Record progress in minutes.|How should progress be recorded?|minutes
+The evening routine begins with stretching.|What begins the evening routine?|stretching
+Compare effort across weeks.|What should you compare across weeks?|effort
+Rest protects attention.|What protects attention?|rest
+
+தமிழ் இயற்கை|Science
+தேனீக்கள் பூக்களில் தேன் சேகரிக்கின்றன.|தேனீக்கள் எதைச் சேகரிக்கின்றன?|தேன்
+மழை நீர் ஏரியில் சேருகிறது.|மழை நீர் எங்கே சேருகிறது?|ஏரியில்
+மீன்கள் நீரில் வாழ்கின்றன.|மீன்கள் எங்கே வாழ்கின்றன?|நீரில்
+பறவைகள் மரத்தில் கூடு கட்டுகின்றன.|பறவைகள் எங்கே கூடு கட்டுகின்றன?|மரத்தில்
+தாவரங்கள் வளர ஒளி தேவை.|தாவரங்கள் வளர என்ன தேவை?|ஒளி
+சூரியன் கிழக்கில் உதிக்கிறது.|சூரியன் எங்கே உதிக்கிறது?|கிழக்கில்
+காற்று விதைகளை எடுத்துச் செல்கிறது.|காற்று எதை எடுத்துச் செல்கிறது?|விதைகளை
+இலைகள் பச்சை நிறத்தில் உள்ளன.|இலைகள் என்ன நிறத்தில் உள்ளன?|பச்சை
+வேர்கள் மண்ணிலிருந்து நீரை உறிஞ்சுகின்றன.|வேர்கள் எதை உறிஞ்சுகின்றன?|நீரை
+மயில் தோகையை விரிக்கிறது.|மயில் எதை விரிக்கிறது?|தோகையை

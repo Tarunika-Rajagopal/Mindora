@@ -1,0 +1,5 @@
+# Citation checks
+
+Admit only scoped evidence. Reject recognized instruction overrides in the question and block before retrieval. A deterministic check requires cues for several missing attributes including reason, money, quantity, time and color. The provider receives separated instructions, question and up to three bounded items. Its allowed response fields are source, sentence and uncertain. Reject extra fields, absent or mismatched IDs, incomplete responses and text outside the exact full sentences of the specified item. Recompute the permitted evidence before release. Display verbatim text beside generated teaching cues.
+
+The local selector chooses the highest overlap eligible sentence of the first fused item. It never cites a title as page content. Evidence of topic similarity is weaker than proof of relevance. Unsupported attributes outside the small cue list, negation, ambiguous syntax and adversarial paraphrases can still defeat these heuristics. Inspect the source. The examples are explicitly illustrative. No zero-hallucination guarantee.

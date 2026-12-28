@@ -1,0 +1,7 @@
+# Local evidence path
+
+The authenticated reader opens one document or a chosen entry in one library edition. POST /api/v1/reading/{book}/ask carries edition, question, optional document and stamp or entry UUID, level and language. The server resolves the owner and rechecks edition under the Stage 7 transaction lock. It derives allowed source blocks before building a short-lived in-process index. A response contains mode, answer, verbatim quote, scored citation, index version and limitations, or an explicit evidence gap.
+
+Document retrieval requires a saved stamp-matched bookmark and surviving confirmed claims for each included unit through that location. Gaps remain gaps. EPUB blocks after the saved passage are excluded. Skip failed, warned, conflicting, OCR and unsupported extraction. Read the chosen note or user quotation only with its personal provenance. A verified EPUB selection is eligible on its own after rechecking its exact source substring. It grants no neighboring text. Physical metadata alone supplies no answer.
+
+There is no persistent vector database or new migration. The bounded index is reconstructed from private PostgreSQL state and its cited identity rechecked before returning. Deleting a note, removing a file, withdrawing progress, moving a bookmark or changing versions changes the next result. A previously displayed answer remains visible until cleared, refreshed or unmounted. No shared vector cache or Qdrant service is justified at this size.

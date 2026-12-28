@@ -1,0 +1,9 @@
+# Sarvam model contract | Reviewed 2026-12-27
+
+[Model guide](https://docs.sarvam.ai/api/token-factory/models/sarvam-105b) and [V2 contract](https://docs.sarvam.ai/api/token-factory/chat-completions) describe sarvam-105b (128K context) and sarvam-105b-conversations (32K). Only the first is allowlisted. Indian language support does not verify translation quality. Exact account language entitlements, retention and model-specific output ceilings remain unverified. Stage 5 generates English locally. No Akshar retention assumption applies.
+
+POST https://api.sarvam.ai/v2/chat/completions with backend api-subscription-key, JSON model, system and user messages, explicit max_tokens, null reasoning effort and json_schema response format. No tools or streaming. Prompt v1 sends only normalized candidate labels and ephemeral codes. A strict combined candidate must select compare or explain and a supported genre and source pair. One completed choice must stop normally. Pydantic rejects unexpected fields. The server maps the prompt code to approved text. Both local modules remain available on any invalid combined candidate.
+
+[Rate limits](https://docs.sarvam.ai/api/getting-started/rate-limits) list 60 requests/minute for PAYG 105B. HTTP failures including 400, 401/403, 429 and 5xx fail closed. Error bodies are untrusted and ignored. No dependence on a stable undocumented error envelope. Unsuccessful outcomes retain the financial hold. No automatic retry.
+
+Use .env.example with spending off. INSIGHT_MODEL controls this path independently of the historical SARVAM_LLM_MODEL placeholder. The backend requires separate enablement, approved disclosure and explicit spending, verified financial inputs and per-action consent. HTTPX MockTransport only during verification. Live schema compatibility, entitlement, quality and billing remain unverified. See [budget](STAGE_05_API_BUDGET.md) and [tests](STAGE_05_VALIDATION.md).

@@ -1,0 +1,12 @@
+# Evidence and scoring
+Protocol in STAGE_19_PROTOCOL.md. Run python -m tests.evaluate_stage19 on the isolated test DB, without a concurrent worker. Then run python -m tests.evaluate_tutor. No model, threshold or selection rules were tuned on these examples. The first harness comparison mistakenly included a fixed quiz instruction. Removed that prefix before checking the restored sentence. No production scoring change.
+
+| Data | Observed |
+|---|---|
+| New public-domain English openings from Moby-Dick (1851), A Tale of Two Cities (1859), Pride and Prejudice (1813), Alice's Adventures in Wonderland (1865) | Top returned passages 1, 2, 3, 4 matched the four preassigned targets. Precision at one 4/4, recall at one 4/4, exact source text matches 4/4. No answer for two unrelated questions. |
+| Exact-word cloze | Restoring call, worst, universally and sitting reproduced all four original sentences after case folding. Limited evidence of lexical correctness, not pedagogical value. |
+| Synthetic development set reused from Stage 9 | Seven English and one Tamil query ranked their targets first with fused retrieval. Top-three precision 8/24 and recall 8/8. Two unrelated and one instruction query abstained. Zero unsupported top returns observed in these cases. |
+
+The literature check evaluates retrieval and passage attribution, not generated long-form answers. Small, high-overlap examples with no independent human panel. No claim about general hallucination rates. Graph and recovery integration use synthetic PDFs. See test_graph for six terms and cited requires, meets and shared-term edges. test_recovery excludes the unread name. test_practice compares repeated heuristic assessments. test_learning and test_tutor cover gaps and fiction scope. test_memory compares FSRS updates, replay, later estimates and missing observations. No human calibration, longitudinal benefit or pronunciation score.
+
+The three earlier authorized Stage 10 samples had strict word edits of 0/5 English, 3/3 Tamil and 2/3 mixed. Transliteration makes script-sensitive scoring harsher in the mixed case. Tamil also changed words. This sample cannot establish the cause. Use editable text, explicit confirmation and fallback. Stage 19 reuses saved responses and synthetic audio only. See STAGE_10_EVALUATION.md and voice-check.mjs. Live generation and current provider accuracy remain unverified.

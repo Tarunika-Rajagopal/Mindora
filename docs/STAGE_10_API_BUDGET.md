@@ -1,0 +1,5 @@
+# Completed one-time speech smoke authorization
+
+Owner authorized up to INR 15 inclusive for nonprivate Stage 10 test material only. Before execution, the signed-in organization dashboard showed 1100.00 credits, pay-as-you-go. Development parse and insight ledgers were empty. Reserved INR 15 in an exclusive local hold and created one receipt before each submission. No retries. No private documents, real microphone audio or paid LLM calls.
+
+[Official prices](https://docs.sarvam.ai/api/getting-started/pricing) exclude GST. 3 STT calls covering 4.05125 s at INR 0.49/min, 3 TTS calls covering 106 characters and 1 translation of 24 characters at INR 2/1000 imply about INR 0.293 before tax and provider rounding. The dashboard initially had no visible movement. A later refresh showed 1099.69. Observed shared account decrease 0.31 credits. This is account-level evidence, not a per-request invoice. No failed calls, outstanding holds or billable cache hits. The one-off authorization is closed. Reserve 450 intact. No further spending approved. The local smoke receipts do not populate production ledgers.

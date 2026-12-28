@@ -1,0 +1,5 @@
+# Workflow verification
+
+Migration 0012_gateway adds append-only workflow_audit. An authenticated owner lock serializes idempotency lookup. A changed signature conflicts. Same key returns the prior receipt only, never a passage or newly performed action. A nested transaction discards partially applied graph changes on local timeout or connection failure. The second failure returns a local reading fallback. Receipt and successful graph writes commit together. Clients can reuse the UUID after interruption. The UI retains pending intent until dismissal or component unload. An old receipt describes history, not fresh eligibility.
+
+Owner-scoped accepted and denied receipts include ID, trigger, evidence availability, decision, module, reason, error category, latency, retries, fallback and zero local provider calls and costs. No prompt, document or answer logged. The 30 new workflows per minute limit covers this route. Authentication failures, invalid schema, rate limits and changed-key conflicts use existing HTTP error logging instead of new receipts. Tests use isolated accounts, injected faults and mock transport. No background paid autonomy.

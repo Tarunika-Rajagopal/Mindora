@@ -1,0 +1,3 @@
+# Evidence checks
+
+Only current Stage 9 reader corpus sentences admitted by Stage 11 facts are eligible. Resolve each relation reference against that set. Within a book, check endpoints, owner, document, stamp, edition and book, then independently match the actual sentence against NEEDS or the fiction-only PAIR grammar. Reject missing nodes, self-links, repeated predicates, unsupported triples and dependencies that close a directed cycle. Comparisons recheck both source objects and the resolution rule. Follow a requires edge to inspect its quote even when the target first occurred elsewhere. The first validated instance wins. See test_edges, test_story and test_personal.

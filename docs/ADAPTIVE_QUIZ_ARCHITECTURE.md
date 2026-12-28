@@ -1,0 +1,5 @@
+# Checkpoints
+
+Open Reading & progress and select a document. The optional Reading checkpoint control appears alongside the reader. The default PDF interval is five eligible pages. EPUB uses one chapter. Choose a different count from 1 to 32 or ended sessions. Configuration belongs to the open view. Navigation alone cannot earn a checkpoint. Sessions must have matching confirmed claims. Each format is offered at most once per reached interval. Changing format allows practice of another task at that checkpoint. A preview is read-only.
+
+POST /api/v1/reading/{book}/quiz accepts edition, document, stamp, interval, basis and optional form. /quiz/answer rechecks the question under the owner lock, requires confirmation and returns refreshed state. Confirmed oral transcripts and typed answers share question identity. Speech remains disabled until separately budgeted. Migration 0008_quiz adds owner/book/document foreign keys, unique attempt identity, JSON evidence and ordered history. Runtime grants select and insert only. Removing the source cascades its rows.

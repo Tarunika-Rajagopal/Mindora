@@ -1,0 +1,5 @@
+# Synthetic assessment evaluation
+
+Run python -m tests.test_quiz to generate the ignored seven-page Lessons fixture. Run python -m pytest -q tests/test_quiz.py. Under the existing browser setup run node quiz-check.mjs from frontend. The seven lines use simple geography, plants and two later story scenes. The fixture stops at page five. No Ravi text may appear there. A sixth-page, chapter or empty-session threshold cannot trigger a PDF quiz.
+
+Review of Water flows east gives the exact supported key east. The alternative west is contradicted. Both objective formats scored the case-normalized correct response and rejected the wrong one (4/4 checks). Descriptive text required review. Replacing the answer key or duplicating distractors failed validation. Five difficulty sequences include cold start, repeated mistakes, skip and improvement. A duplicate response gave one persisted attempt and a second account could neither preview nor answer. No real learner or question-quality benchmark is claimed.

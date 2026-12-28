@@ -1,0 +1,5 @@
+# Privacy boundary
+
+FastAPI Principal protects /ask. SQL owner, book, edition, source version and surviving progress are checked before semantic encoding. A supplied UUID cannot select a different account's entry. Current document claims are clipped at the saved position. A separate explicit selection is limited to the highlighted substring. The final hit is rechecked against the current corpus. Model files must match pinned local hashes. No hosted embedding or user data in vector storage.
+
+The request cap is 400 question characters with existing same-origin and no-store protections. The UI renders strings as escaped text and holds only a bounded thread. Personal notes and unverified quotations are excluded from external selection. Recognized injection text is dropped. Rule coverage is limited. A reader may inaccurately confirm reading, and open tabs may show previous answers until cleared. Tests in tests/test_tutor.py cover account separation, cross-book access, forged editions, withdrawals, deleted sources, provider output and failure states.

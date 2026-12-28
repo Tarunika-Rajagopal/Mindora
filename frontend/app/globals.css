@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+body { background: #faf9f5; color: #173e36; border-top: 5px solid #20584d; min-height: 100vh; }
+h1 { font: 2.5rem/1.15 Georgia, serif; letter-spacing: -.035em; }
+.intro, .switch, #hint, dt { color: #50655f; }
+.intro { margin: .6rem 0 2rem; }
+label, dt { display: block; font-size: .9rem; font-weight: 600; margin-top: 1.15rem; }
+input, button { width: 100%; font-size: 1rem; border-radius: .5rem; padding: .8rem 1rem; }
+input { display: block; margin-top: .4rem; background: white; border: 1px solid #82968f; font-weight: 400; }
+button { background: #185448; color: white; font-weight: 600; cursor: pointer; margin-top: 1.7rem; }
+button:hover { background: #113c33; }
+button:disabled { opacity: .7; cursor: wait; }
+main:has(.library) { max-width: 65rem; padding-block: 2.5rem; }
+main:has(.library) header { margin-bottom: 2rem; }
+.library button { width:auto; margin:0; padding:.65rem 1rem; }
+.library button.secondary { background: transparent; border: 1px solid #82968f; color:#185448; }
+.library button.secondary:hover { background:#e7efe9; }
+.library input { min-width:0; padding:.65rem .8rem; }
+.library label { margin-top:0; min-width:0; }
+.library nav { display:flex; gap:.5rem; flex-wrap:wrap; margin-block:1.6rem; }
+.library form { background:#edf0e9; padding:1.2rem; border-radius:1rem; }
+.library summary { cursor:pointer; color:#27574f; text-decoration:underline; text-underline-offset:3px; font-size:.9rem; }
+.library article { overflow-wrap:anywhere; }
+.library dt { margin-top:.45rem; }
+.library dd { font-size:.95rem; }
+:focus-visible { outline: 3px solid #b35332; outline-offset: 3px; }
+#hint { font-size: .86rem; margin-top: .5rem; }
+.switch { margin-top: 2rem; text-align: center; }
+a { color: #185448; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+[role="alert"], [role="status"] { padding: .9rem; margin-block: 1rem; background: #e7efe9; }
+[role="alert"] { background: #fcece4; color: #872810; }
+
+/* Expand the current workspace while preserving the shelf grid. */
+.library > .grid > article:has([aria-expanded="true"]),
+.library > .grid > article:only-child {grid-column:1/-1}
+.library > .grid > article {box-shadow:0 5px 20px #18362b08}
+.library :is(select,textarea) {display:block; width:100%; max-width:100%; font:inherit; font-weight:400; background:white; color:#173e36; border:1px solid #718980; border-radius:.55rem; padding:.65rem; margin:.35rem 0 .8rem}
+.library textarea {min-height:6rem; resize:vertical}
+.library summary {font-size:1rem; font-weight:600; text-decoration:none; padding-block:.65rem; line-height:1.5}
+.library summary:hover {text-decoration:underline}
+.library details[open]>summary {margin-bottom:.7rem; border-bottom:1px solid #bed2c8}
+.library details details {margin-block:.55rem}
+.library details button:not(.react-flow__controls-button) {margin:.25rem .25rem .25rem 0}
+.library button.react-flow__controls-button {padding:4px; width:28px; color:#173e36; background:#fff}
+.library blockquote {margin-block:.65rem; padding:.65rem 1rem; border-left:3px solid #397566; background:#f4f7ef; font:1.08rem/1.55 Georgia,serif}
+.library input[type="file"] {max-width:100%}
+.library input[type="checkbox"],.library input[type="radio"] {width:auto; display:inline; margin-inline-end:.5rem}
+.library [role=status]:empty {display:none}
+.library progress {height:.85rem}
+.library audio {max-width:100%}
+.library button {max-width:100%;overflow-wrap:anywhere}
+.library :is(aside,fieldset,details) {min-width:0}
+@media(max-width:540px){.library > .grid > article {padding:.8rem}.library form {padding:.8rem}}

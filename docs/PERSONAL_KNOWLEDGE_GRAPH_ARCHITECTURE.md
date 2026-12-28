@@ -1,0 +1,7 @@
+# Personal knowledge graph
+
+POST /api/v1/reading/{book}/graph accepts the edition fingerprint, document UUID and stamp from the open reader. Use the existing session and X-Biblion-Request header. A successful request refreshes an owner-private snapshot and returns version 1, nodes and edges. Missing or foreign books return 404, stale editions or stamps 409 and malformed scopes 422.
+
+Migration 0010_graph adds knowledge_maps keyed by owner, book and document. PostgreSQL stores JSONB local nodes and edges, stamp and refresh time. Book and document foreign keys include the owner. An owner transaction lock serializes refreshes. The snapshot registers a document for later comparisons. At read time the server rebuilds evidence for the current scope and up to seven recently visited other documents, one per other book. Stale secondary scopes are skipped. Cross-book edges are derived in memory so deleting a source does not leave its passages copied into another book.
+
+NetworkX MultiDiGraph permits distinct verbs between endpoints. Traversal of the prerequisite subgraph yields transitive dependencies. React Flow 13.1.0 displays a selected term and up to 15 neighbors with controls and a textual list of incident edges. Search and filters use the bounded result. Refresh to reflect changes made elsewhere. Limits are 200 eligible sentences and 40 nodes per document, 320 nodes overall. Pair comparison is quadratic within this cap. No production load test.

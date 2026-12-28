@@ -1,0 +1,7 @@
+# Control boundaries
+
+POST /api/v1/reading/{book}/workflow accepts reader scope, UUID and recommend, review, quiz or graph. An optional untrusted proposal may suggest only quiz or review and must cite an eligible sentence reference. No arbitrary tool or payment instructions. Current owner, stamp, effective reading boundary, planner state and source verification precede routing. Existing session middleware protects these endpoints. Recommendations select existing work. Only explicit graph intent updates the snapshot.
+
+Transport channel wraps metadata, Akshar, language and speech clients. Timeout parameters must be positive and at most 20 seconds per network phase. Redirects and environment proxy inheritance disabled. GET /api/v1/reading/{book}/workflow/health reports observed in-process HTTP status classes excluding fixtures. Empty means no current evidence. Status is not semantic validity or a live probe. It resets with process restart. Workers do not share health. Existing parsers and budget ledgers remain authoritative. No automatic retry of uncertain paid submissions. Existing document polling remains separately bounded.
+
+SQL advisory lock -404 coordinates the existing parse and insight ledgers. Follow operation caps, verified pricing and available balance less the 450 reserve. Unknown charges stay reserved. Offline test_limits races two contenders against one allowance. No new spending configuration or reservation pool.
