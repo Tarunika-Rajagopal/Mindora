@@ -148,6 +148,7 @@ def playback(book: UUID, data: Speak, request: Request, user: Principal, db: DB)
     owner = authorize(db, user, book, data)
     if (
         data.query.external
+        or data.query.semantic
         or data.query.edition != data.edition
         or data.lang != data.query.language + "-IN"
     ):

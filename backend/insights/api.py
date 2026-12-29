@@ -13,6 +13,7 @@ from backend.models import documents as d
 from backend.models import insights as cache
 from backend.routes import DB, Principal
 
+from . import guide
 from .core import INJECTION, POLICIES, VERSION, build, digest, resolve
 from .provider import assist, blocked, config
 
@@ -44,10 +45,11 @@ class Settings(BaseModel):
 class Start(Settings):
     kind: Literal["Title", "Author", "ISBN", "Description", "Concept"]
     value: str = Field(min_length=1, max_length=400)
+    request_id: UUID | None = Field(default=None, strict=False)
 
 
 @router.post("/insights/start")
-def start(data: Start, user: Principal):
+def start(data: Start, user: Principal, db: DB):
     if data.kind == "ISBN":
         try:
             isbn_pair(data.value)
@@ -59,6 +61,23 @@ def start(data: Start, user: Principal):
         data.value if data.kind == "Title" else "", [], 0, {}, data.model_dump()
     )
     result.update(selection=data.value, kind=data.kind, goal=data.goal)
+    if data.kind != "ISBN":
+        result["guide"] = guide.local(data.value, data.goal, data.kind)
+        result["guide_source"] = "Local reading prompts"
+    if data.external:
+        if not data.consent or not data.request_id or data.kind == "ISBN":
+            raise Rejection(422, "guide", "Confirm the topic and consent first.")
+        plan, reason = guide.paid(
+            db.get_bind(),
+            user[0].id,
+            {"kind": data.kind, "subject": data.value, "goal": data.goal},
+            data.request_id,
+            data.consent,
+        )
+        if plan:
+            result.update(guide=plan, guide_source="Sarvam-105B")
+        else:
+            result["guide_notice"] = reason
     return result
 
 

@@ -2,11 +2,12 @@
 
 import math
 import re
-from collections import Counter
+from collections import Counter, OrderedDict
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 from threading import Lock
+from time import monotonic
 
 import numpy as np
 import onnxruntime as ort
@@ -126,9 +127,48 @@ def bm25(query, texts):
     return scores
 
 
-def rank(question, texts):
-    vectors = embed([question, *texts])
-    dense = vectors[1:] @ vectors[0]
+class PassageCache:
+    """Process-local vectors only. Callers must reauthorize every passage first."""
+
+    def __init__(self, capacity=512, ttl=300):
+        self.capacity = capacity
+        self.ttl = ttl
+        self.rows = OrderedDict()
+        self.lock = Lock()
+
+    def vectors(self, scope, texts):
+        keys = [(VERSION, scope, sha256(t.encode()).digest()) for t in texts]
+        found = {}
+        now = monotonic()
+        with self.lock:
+            for key in list(self.rows):
+                if self.rows[key][0] <= now:
+                    del self.rows[key]
+            for key in keys:
+                if key in self.rows:
+                    found[key] = self.rows[key][1]
+                    self.rows.move_to_end(key)
+        missing = {k: t for k, t in zip(keys, texts, strict=True) if k not in found}
+        if missing:
+            vectors = embed(list(missing.values()))
+            with self.lock:
+                for key, vector in zip(missing, vectors, strict=True):
+                    found[key] = vector.copy()
+                    self.rows[key] = (now + self.ttl, found[key])
+                while len(self.rows) > self.capacity:
+                    self.rows.popitem(last=False)
+        return np.vstack([found[key] for key in keys])
+
+
+passages = PassageCache()
+
+
+def rank(question, texts, scope=None):
+    if scope is None or not texts:
+        vectors = embed([question, *texts])
+        dense = vectors[1:] @ vectors[0]
+    else:
+        dense = passages.vectors(scope, texts) @ embed([question])[0]
     lex = bm25(question, texts)
     combined = np.zeros(len(texts))
     for metric in (lex, dense):

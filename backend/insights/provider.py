@@ -16,6 +16,7 @@ from backend.models import usage as parse
 from backend.transport import channel
 
 MODEL = "sarvam-105b"
+EMBEDDING_MODEL = "embeddinggemma-2"
 PROMPTS = {
     "compare": "Compare two passages and note what changed.",
     "explain": "Explain one idea in your own words, then check the passage.",
@@ -62,17 +63,18 @@ def config(prefix="INSIGHT_"):
     )
 
 
-def blocked(p, consent):
+def blocked(p, consent, *, guide=False, embedding=False):
     if not consent:
         return "Consent required"
-    if not p["enabled"] or not p["key"].strip() or p["model"] != MODEL:
+    expected = EMBEDDING_MODEL if embedding else MODEL
+    if not p["enabled"] or not p["key"].strip() or p["model"] != expected:
         return "Provider disabled"
     if (
         not p["verified"]
         or not 0 < p["bound"] <= p["request_cap"]
         or p["retries"] != "0"
-        or not 0 < p["timeout"] <= 10
-        or not 0 < p["max_tokens"] <= 256
+        or not 0 < p["timeout"] <= (20 if guide else 10)
+        or not 0 < p["max_tokens"] <= (768 if guide else 256)
         or not 0 < p["max_bytes"] <= 4096
     ):
         return "Unverified pricing or limits"
@@ -83,9 +85,10 @@ def blocked(p, consent):
 
 
 def reserve(engine, p, owner, book, key, consent, size, operation="motivation_genre"):
-    if blocked(p, consent) or not 0 < size <= (
-        1500000 if operation == "stt" else p["max_bytes"]
-    ):
+    embedding = operation == "passage_ranking"
+    if blocked(
+        p, consent, guide=operation == "reading_guide", embedding=embedding
+    ) or not 0 < size <= (1500000 if operation == "stt" else p["max_bytes"]):
         return None
     with engine.begin() as c:
         c.execute(select(func.pg_advisory_xact_lock(-404)))
@@ -107,15 +110,15 @@ def reserve(engine, p, owner, book, key, consent, size, operation="motivation_ge
                 book=book,
                 fingerprint=key,
                 terms={
-                    "model": MODEL,
+                    "model": p["model"],
                     "operation": operation,
                     "provider": "sarvam",
                     "unit": "credits",
                     "input_bytes": size,
                     "estimated_tokens": None
                     if operation in ("stt", "tts", "translate")
-                    else size + 256,
-                    "max_output": p["max_tokens"],
+                    else size + (768 if operation == "reading_guide" else 256),
+                    "max_output": 0 if embedding else p["max_tokens"],
                 },
                 reserved=p["bound"],
                 state="reserved",
@@ -209,7 +212,7 @@ def assist(engine, p, owner, book, key, consent, result, transport=None):
             ) as client,
             client.stream(
                 "POST",
-                "https://api.sarvam.ai/v2/chat/completions",
+                "https://api.sarvam.ai/v1/chat/completions",
                 content=body,
                 headers={
                     "api-subscription-key": p["key"],

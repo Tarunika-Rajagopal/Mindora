@@ -302,12 +302,15 @@ function Tutor({path,edition,place,entries,restore,refresh}:{refresh:()=>Promise
  const [messages,show]=useState<Answer[]>([]),[error,fail]=useState(""),[busy,wait]=useState(false);
  const [draft,fill]=useState("");
  const [source,choose]=useState("");
- async function ask(form:HTMLFormElement){
+ async function ask(form:HTMLFormElement,mode:string|null|undefined){
+  if(busy)return;
+  const semantic=mode==="semantic",paid=semantic||mode==="sarvam";
+  if(paid&&!window.confirm("Send your question and up to three matching passages of confirmed reading to Sarvam for "+(semantic?"EmbeddingGemma 2 ranking":"105B sentence selection")+"? Confirm you have permission. Charges may apply."))return;
   const f=new FormData(form),question=String(f.get("question")).trim();
   wait(true);fail("");
   try{
    const query={question,edition,level:f.get("level"),language:String(f.get("language")),...(source?{entry:source}:{document:place?.id,stamp:place?.stamp})};
-   const result=await request<Answer>(path+"/ask",query);
+   const result=await request<Answer>(path+"/ask",paid?{...query,external:!semantic,semantic,consent:true}:query);
    show(old=>[{...result,question,query},...old].slice(0,8));
   }catch(e){fail((e as Error).message);}finally{wait(false);}
  }
@@ -315,7 +318,7 @@ function Tutor({path,edition,place,entries,restore,refresh}:{refresh:()=>Promise
  <summary className="cursor-pointer font-semibold">Ask about this book</summary>
  <p className="my-2 text-sm">Local search · Confirmed units through your saved position, or one chosen entry. Only verified selections count as book text. Save a highlight to ask about a selection. Use “Explain this passage” for the selected entry.</p>
  <VoicePanel path={path} edition={edition} refresh={refresh} setQuestion={fill}/>
- <form className="space-y-2" onSubmit={e=>{e.preventDefault();void ask(e.currentTarget);}}>
+ <form className="space-y-2" onSubmit={e=>{e.preventDefault();void ask(e.currentTarget,(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value"));}}>
  <label>Evidence<select className="w-full" value={source} onChange={e=>{choose(e.target.value);show([]);}}>
  <option value="">Open document · read portions</option>
  {entries.filter(x=>x.valid&&(x.body||x.anchor.quote)).map(x=><option key={x.id} value={x.id}>{x.anchor.kind} · {(x.anchor.quote||x.body).slice(0,50)}</option>)}
@@ -323,7 +326,11 @@ function Tutor({path,edition,place,entries,restore,refresh}:{refresh:()=>Promise
  <label>Book question<input required name="question" value={draft} onChange={e=>fill(e.target.value)} maxLength={400}/></label>
  <div className="flex flex-wrap gap-4"><label>Explanation<select name="level"><option value="direct">Exact evidence</option><option value="simple">Simple</option><option value="example">Study example</option></select></label>
  <label>Reply language<select name="language"><option value="en">English</option><option value="ta">தமிழ்</option></select></label></div>
- <div className="flex flex-wrap gap-2"><button disabled={busy}>{busy?"Searching…":"Ask question"}</button><button type="button" className="secondary" disabled={busy} onClick={()=>show([])}>Clear answers</button></div>
+ <div className="flex flex-wrap gap-2"><button className="secondary" disabled={busy}>{busy?"Searching…":"Ask question"}</button>
+ {place&&!source&&<button type="submit" value="sarvam" disabled={busy}>Ask Sarvam · Paid</button>}
+ {place&&!source&&<button type="submit" value="semantic" disabled={busy} className="secondary">Rank passages · Paid</button>}
+ <button type="button" className="secondary" disabled={busy} onClick={()=>show([])}>Clear answers</button></div>
+ {place&&!source&&<p className="text-sm text-stone-600">Ask locally for a quick answer. Ask Sarvam selects a sentence. Rank passages uses EmbeddingGemma 2 to compare two or three eligible passages. A single match stays local.</p>}
  </form>
  {error&&<p role="alert">{error}</p>}
  <div aria-live="polite">{messages.map((m,i)=><div key={i} className="mt-3 space-y-2 rounded-lg bg-stone-50 p-3">

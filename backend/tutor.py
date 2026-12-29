@@ -20,6 +20,7 @@ from backend.reading.api import current, library, lock, resource
 from backend.reading.domain import Input, Stamp
 from backend.retrieval import VERSION, pieces, rank, words
 from backend.routes import DB, Principal
+from backend.semantic_search import rerank
 
 router = APIRouter(prefix="/api/v1/reading/{book}")
 UNSAFE = re.compile(
@@ -37,6 +38,7 @@ class Query(Input):
     level: Literal["direct", "simple", "example"] = "direct"
     language: Literal["en", "ta"] = "en"
     external: bool = Field(False, strict=True)
+    semantic: bool = Field(False, strict=True)
     consent: bool = Field(False, strict=True)
 
 
@@ -203,7 +205,7 @@ def supports(question, line):
     )
 
 
-def retrieve(q, items):
+def retrieve(q, items, scope=None):
     if (
         not items
         or UNSAFE.search(q.question)
@@ -214,7 +216,7 @@ def retrieve(q, items):
         )
     ):
         return []
-    lex, dense, rrf = rank(q.question, [i["text"] for i in items])
+    lex, dense, rrf = rank(q.question, [i["text"] for i in items], scope)
     explicit = q.entry and q.question.strip().casefold() in (
         "explain this passage",
         "explain this selection",
@@ -449,12 +451,18 @@ def ask(book: UUID, q: Query, user: Principal, db: DB):
         else "Insufficient evidence. Confirm reading or select an authorized passage or note.",
         "sources": [],
     }
+    if q.semantic and (q.external or not q.consent or not q.document or q.entry):
+        raise Rejection(422, "scope", "Choose one paid mode and confirm document use.")
+    scope = (owner, book, q.document, q.stamp) if q.document and not q.entry else None
     try:
-        hits = retrieve(q, build(corpus(db, owner, book, q)))
+        hits = retrieve(q, build(corpus(db, owner, book, q)), scope)
     except (OSError, ValueError) as exc:
         raise Rejection(503, "index", "Local model unavailable. Check setup.") from exc
     if not hits:
         return gap
+    ranked = rerank(db.get_bind(), owner, book, q, hits) if q.semantic else None
+    if ranked:
+        hits = ranked
     config = provider.config("TUTOR_")
     candidate = external_pick(db.get_bind(), owner, book, q, hits, config)
     if candidate is False:
@@ -472,7 +480,13 @@ def ask(book: UUID, q: Query, user: Principal, db: DB):
     if hit["id"] not in valid:
         return gap
     return {
-        "mode": "Sarvam selection" if candidate else "Local extractive",
+        "mode": "Sarvam selection"
+        if candidate
+        else "Sarvam EmbeddingGemma 2 · ranked passages"
+        if ranked
+        else "Local extractive · no external ranking applied"
+        if q.semantic
+        else "Local extractive",
         "answer": explain(line, q),
         "quote": line,
         "sources": [hit],

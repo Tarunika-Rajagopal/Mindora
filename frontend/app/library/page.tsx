@@ -116,7 +116,7 @@ export default function Library() {
   const list = candidates ? results?.items : books;
   return <div className="library">
     <div className="flex items-center justify-between gap-2"><h1>Library</h1><Link href="/account">Your account</Link></div>
-    <p className="mt-2 text-stone-600">Explore saved editions or start with a reading idea.</p>
+    <p className="mt-2 mb-5 text-stone-600">Explore saved editions or start with a reading idea.</p>
     <Insights/>
     {books && <Dashboard key={books.map(x=>x.id).join()} books={books}/>}
     {books && <Planner books={books}/>}

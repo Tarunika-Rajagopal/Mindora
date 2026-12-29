@@ -51,3 +51,9 @@ a { color: #185448; text-decoration: underline; text-underline-offset: 3px; font
 .library button {max-width:100%;overflow-wrap:anywhere}
 .library :is(aside,fieldset,details) {min-width:0}
 @media(max-width:540px){.library > .grid > article {padding:.8rem}.library form {padding:.8rem}}
+
+@font-face{font-family:"Oswald";src:url(/hall/0.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(/hall/1.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(/hall/2.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(/hall/3.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(/hall/4.woff2) format("woff2");font-weight:500;font-display:swap}
